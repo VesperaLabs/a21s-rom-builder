@@ -46,15 +46,31 @@ jobs:
         run: |
           git config --global user.name "VesperaLabs"
           git config --global user.email "vesperalabs@users.noreply.github.com"
-          sudo mkdir -p /mnt/crdroid-repo
-          sudo chown -R "$USER:$(id -gn)" /mnt/crdroid-repo
           mkdir -p ~/android/crdroid
-          ln -sfn /mnt/crdroid-repo ~/android/crdroid/.repo
           cd ~/android/crdroid
           repo init --depth=1 -u https://github.com/crdroidandroid/android.git -b "${{ github.event.inputs.crdroid_branch }}" --git-lfs
           mkdir -p .repo/local_manifests
           cp "$GITHUB_WORKSPACE/manifests/a21s.xml" .repo/local_manifests/a21s.xml
           repo sync -c --no-clone-bundle --no-tags --optimized-fetch --prune --force-sync -j$(nproc --all)
+          df -h / /mnt
+          sudo mkdir -p /mnt/prebuilts
+          sudo chown -R "$USER:$(id -gn)" /mnt/prebuilts
+          for dir in clang rust; do
+            src="$HOME/android/crdroid/prebuilts/$dir"
+            dst="/mnt/prebuilts/$dir"
+            if [[ -d "$src" && ! -L "$src" ]]; then
+              size_kb=$(du -sk "$src" | awk '{print $1}')
+              avail_kb=$(df -Pk /mnt | awk 'NR==2 {print $4}')
+              if (( avail_kb > size_kb + 524288 )) && [[ ! -e "$dst" ]]; then
+                echo "Moving $src (${size_kb} KB) to $dst (${avail_kb} KB free on /mnt)"
+                mv "$src" "$dst"
+                ln -s "$dst" "$src"
+              else
+                echo "Keeping $dir on / (${size_kb} KB; /mnt free=${avail_kb} KB)"
+              fi
+            fi
+          done
+          df -h / /mnt
 
       - name: Apply Stage 1 Vespera UI Overlays
         working-directory: ~/android/crdroid
@@ -63,6 +79,7 @@ jobs:
       - name: Compile crDroid ROM for Galaxy A21s
         working-directory: ~/android/crdroid
         run: |
+          export ALLOW_BP_UNDER_SYMLINKS=true
           source build/envsetup.sh
           brunch a21s "${{ github.event.inputs.build_type }}"
 
