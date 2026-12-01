@@ -1,0 +1,60 @@
+name: Build Galaxy A21s Kernel (Test)
+
+on:
+  workflow_dispatch:
+    inputs:
+      kernel_repo:
+        description: 'Exynos 850 Kernel Repo URL'
+        required: true
+        default: 'https://github.com/samsungexynos850/android_kernel_samsung_exynos850.git'
+      kernel_branch:
+        description: 'Branch name (e.g. lineage-24.0 or lineage-23.2)'
+        required: true
+        default: 'lineage-24.0'
+
+jobs:
+  build-kernel:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Install Build Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bc bison build-essential ccache curl flex \
+            libssl-dev lld llvm clang gcc-aarch64-linux-gnu gcc-arm-linux-gnueabi \
+            python3 python-is-python3 zip
+
+      - name: Clone Exynos 850 Kernel Source
+        run: |
+          git clone --depth=1 -b "${{ github.event.inputs.kernel_branch }}" \
+            "${{ github.event.inputs.kernel_repo }}" kernel
+
+      - name: Detect A21s Defconfig & Compile
+        working-directory: kernel
+        run: |
+          DEFCONFIG=$(ls arch/arm64/configs/ | grep -i "a21s" | head -n 1)
+          if [ -z "$DEFCONFIG" ]; then
+            echo "No a21s defconfig found. Available configs:"
+            ls arch/arm64/configs/
+            exit 1
+          fi
+          echo "Using defconfig: $DEFCONFIG"
+          export ARCH=arm64
+          export SUBARCH=arm64
+          make O=out "$DEFCONFIG"
+          make -j$(nproc --all) O=out \
+            CC=clang \
+            AR=llvm-ar \
+            NM=llvm-nm \
+            OBJCOPY=llvm-objcopy \
+            OBJDUMP=llvm-objdump \
+            STRIP=llvm-strip \
+            CROSS_COMPILE=aarch64-linux-gnu- \
+            CROSS_COMPILE_ARM32=arm-linux-gnueabi- \
+            Image
+
+      - name: Upload Compiled Kernel Image
+        uses: actions/upload-artifact@v4
+        with:
+          name: a21s-kernel-image
+          path: kernel/out/arch/arm64/boot/Image
+          retention-days: 7

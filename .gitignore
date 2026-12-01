@@ -1,0 +1,4 @@
+# Ignore build outputs and large binary images/archives
+*.zip
+*.img
+out/
