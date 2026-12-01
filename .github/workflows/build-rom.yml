@@ -24,7 +24,7 @@ jobs:
 
       - name: Free Up Runner Disk Space
         run: |
-          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost "$AGENT_TOOLSDIRECTORY"
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /usr/local/lib/android /usr/share/swift /opt/hostedtoolcache "$AGENT_TOOLSDIRECTORY"
           sudo apt-get clean
           df -h
 
@@ -46,7 +46,10 @@ jobs:
         run: |
           git config --global user.name "VesperaLabs"
           git config --global user.email "vesperalabs@users.noreply.github.com"
+          sudo mkdir -p /mnt/crdroid-repo
+          sudo chown -R "$USER:$(id -gn)" /mnt/crdroid-repo
           mkdir -p ~/android/crdroid
+          ln -sfn /mnt/crdroid-repo ~/android/crdroid/.repo
           cd ~/android/crdroid
           repo init --depth=1 -u https://github.com/crdroidandroid/android.git -b "${{ github.event.inputs.crdroid_branch }}" --git-lfs
           mkdir -p .repo/local_manifests
@@ -60,9 +63,6 @@ jobs:
       - name: Compile crDroid ROM for Galaxy A21s
         working-directory: ~/android/crdroid
         run: |
-          export USE_CCACHE=1
-          export CCACHE_EXEC=/usr/bin/ccache
-          ccache -M 25G
           source build/envsetup.sh
           brunch a21s "${{ github.event.inputs.build_type }}"
 
