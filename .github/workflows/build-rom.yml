@@ -53,6 +53,10 @@ jobs:
           cp "$GITHUB_WORKSPACE/manifests/a21s.xml" .repo/local_manifests/a21s.xml
           repo sync -c --no-clone-bundle --no-tags --optimized-fetch --prune --force-sync -j$(nproc --all)
 
+      - name: Apply Stage 1 Vespera UI Overlays
+        working-directory: ~/android/crdroid
+        run: bash "$GITHUB_WORKSPACE/scripts/apply-vespera-ui.sh"
+
       - name: Compile crDroid ROM for Galaxy A21s
         working-directory: ~/android/crdroid
         run: |
