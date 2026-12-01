@@ -45,7 +45,7 @@ jobs:
             CC=clang \
             AR=llvm-ar \
             NM=llvm-nm \
-            OBJCOPY=llvm-objcopy \
+            OBJCOPY=aarch64-linux-gnu-objcopy \
             OBJDUMP=llvm-objdump \
             STRIP=llvm-strip \
             CROSS_COMPILE=aarch64-linux-gnu- \
