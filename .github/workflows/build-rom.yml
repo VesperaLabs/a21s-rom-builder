@@ -24,6 +24,10 @@ jobs:
 
       - name: Free Up Runner Disk Space
         run: |
+          sudo systemctl stop docker containerd || true
+          sudo rm -rf /var/lib/docker /var/lib/containerd
+          sudo swapoff -a || true
+          sudo rm -f /swapfile
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /usr/local/lib/android /usr/share/swift /opt/hostedtoolcache "$AGENT_TOOLSDIRECTORY"
           sudo apt-get clean
           df -h
@@ -46,30 +50,17 @@ jobs:
         run: |
           git config --global user.name "VesperaLabs"
           git config --global user.email "vesperalabs@users.noreply.github.com"
-          mkdir -p ~/android/crdroid
+          sudo mkdir -p /mnt/prebuilts/clang /mnt/prebuilts/rust
+          sudo chown -R "$USER:$(id -gn)" /mnt/prebuilts
+          mkdir -p ~/android/crdroid/prebuilts/clang ~/android/crdroid/prebuilts/rust
+          sudo mount --bind /mnt/prebuilts/clang ~/android/crdroid/prebuilts/clang
+          sudo mount --bind /mnt/prebuilts/rust ~/android/crdroid/prebuilts/rust
           cd ~/android/crdroid
           repo init --depth=1 -u https://github.com/crdroidandroid/android.git -b "${{ github.event.inputs.crdroid_branch }}" --git-lfs
           mkdir -p .repo/local_manifests
           cp "$GITHUB_WORKSPACE/manifests/a21s.xml" .repo/local_manifests/a21s.xml
           repo sync -c --no-clone-bundle --no-tags --optimized-fetch --prune --force-sync -j$(nproc --all)
-          df -h / /mnt
-          sudo mkdir -p /mnt/prebuilts
-          sudo chown -R "$USER:$(id -gn)" /mnt/prebuilts
-          for dir in clang rust; do
-            src="$HOME/android/crdroid/prebuilts/$dir"
-            dst="/mnt/prebuilts/$dir"
-            if [[ -d "$src" && ! -L "$src" ]]; then
-              size_kb=$(du -sk "$src" | awk '{print $1}')
-              avail_kb=$(df -Pk /mnt | awk 'NR==2 {print $4}')
-              if (( avail_kb > size_kb + 524288 )) && [[ ! -e "$dst" ]]; then
-                echo "Moving $src (${size_kb} KB) to $dst (${avail_kb} KB free on /mnt)"
-                mv "$src" "$dst"
-                ln -s "$dst" "$src"
-              else
-                echo "Keeping $dir on / (${size_kb} KB; /mnt free=${avail_kb} KB)"
-              fi
-            fi
-          done
+          rm -rf ~/android/crdroid/.repo/project-objects
           df -h / /mnt
 
       - name: Apply Stage 1 Vespera UI Overlays
@@ -79,7 +70,6 @@ jobs:
       - name: Compile crDroid ROM for Galaxy A21s
         working-directory: ~/android/crdroid
         run: |
-          export ALLOW_BP_UNDER_SYMLINKS=true
           source build/envsetup.sh
           brunch a21s "${{ github.event.inputs.build_type }}"
 
