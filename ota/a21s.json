@@ -1,0 +1,28 @@
+{
+    "response": [
+        {
+            "maintainer": "Darshana (VesperaLabs)",
+            "oem": "Samsung",
+            "device": "Galaxy A21s",
+            "filename": "VesperaOS-1.2-PLACEHOLDER-a21s.zip",
+            "download": "https://github.com/VesperaLabs/a21s-rom-builder/releases/download/v1.2-PLACEHOLDER/VesperaOS-1.2-PLACEHOLDER-a21s.zip",
+            "timestamp": 0,
+            "md5": "PLACEHOLDER_MD5_VesperaOS_1.2",
+            "sha256": "PLACEHOLDER_SHA256_VesperaOS_1.2",
+            "size": 0,
+            "version": "1.2",
+            "buildtype": "Unofficial",
+            "forum": "",
+            "gapps": "",
+            "firmware": "",
+            "modem": "",
+            "bootloader": "",
+            "recovery": "",
+            "paypal": "",
+            "telegram": "",
+            "dt": "https://github.com/VesperaLabs/android_device_samsung_a21s",
+            "common-dt": "https://github.com/VesperaLabs/android_device_samsung_a21s-common",
+            "kernel": "https://github.com/VesperaLabs/android_kernel_samsung_exynos850"
+        }
+    ]
+}

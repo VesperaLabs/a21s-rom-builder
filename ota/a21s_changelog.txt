@@ -1,0 +1,12 @@
+Build type: Unofficial
+Device: Samsung Galaxy A21s (a21s)
+Device maintainer: Darshana (VesperaLabs)
+Highlights & Device Specific Changes:
+
+===== Vespera OS 1.2 =====
+- Clean recovery ASCII branding
+- Clean Updater with GitHub OTA manifest integration
+- Home-only per-app custom icons support
+- Frosted Vespera Pill back gesture
+- Custom Battery dashboard card
+- One-Tap Cache Cleaner
