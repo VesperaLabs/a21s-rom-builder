@@ -22,7 +22,9 @@
             "telegram": "",
             "dt": "https://github.com/VesperaLabs/android_device_samsung_a21s",
             "common-dt": "https://github.com/VesperaLabs/android_device_samsung_a21s-common",
-            "kernel": "https://github.com/VesperaLabs/android_kernel_samsung_exynos850"
+            "kernel": "https://github.com/VesperaLabs/android_kernel_samsung_exynos850",
+            "os_sdk_level": 36,
+            "os_patch_level": "2026-11-01"
         }
     ]
 }
