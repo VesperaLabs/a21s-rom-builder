@@ -1,30 +1,30 @@
 {
-  "response": [
-    {
-      "maintainer": "Darshana (VesperaLabs)",
-      "oem": "Samsung",
-      "device": "Galaxy A21s",
-      "filename": "crDroidAndroid-16.0-20261205-a21s-v12.14.zip",
-      "download": "https://github.com/VesperaLabs/a21s-rom-builder/releases/download/v1.2-20261205/crDroidAndroid-16.0-20261205-a21s-v12.14.zip",
-      "timestamp": 1796457750,
-      "md5": "ecd71eaca7c973e0b08045b1de10beeb",
-      "sha256": "055267a53872d7fef88099e54e3dd05b0ed71bfcdf76d5f85342f8944b58f1f0",
-      "size": 1318757625,
-      "version": "1.2",
-      "buildtype": "Unofficial",
-      "forum": "",
-      "gapps": "",
-      "firmware": "",
-      "modem": "",
-      "bootloader": "",
-      "recovery": "",
-      "paypal": "",
-      "telegram": "",
-      "dt": "https://github.com/VesperaLabs/android_device_samsung_a21s",
-      "common-dt": "https://github.com/VesperaLabs/android_device_samsung_a21s-common",
-      "kernel": "https://github.com/VesperaLabs/android_kernel_samsung_exynos850",
-      "os_sdk_level": 36,
-      "os_patch_level": "2026-11-01"
-    }
-  ]
+    "response": [
+        {
+            "maintainer": "Darshana (VesperaLabs)",
+            "oem": "Samsung",
+            "device": "Galaxy A21s",
+            "filename": "crDroidAndroid-16.0-20261205-a21s-v12.14.zip",
+            "download": "https://github.com/VesperaLabs/a21s-rom-builder/releases/download/v1.2-20261205-r1/crDroidAndroid-16.0-20261205-a21s-v12.14.zip",
+            "timestamp": 1796485874,
+            "md5": "0b4aabc394bc0f5caad4811d6ed03192",
+            "sha256": "9a1f14b7ad1e3240c3d838f1c24377d636c3a855f95b8c4f9171f8dea2cff7aa",
+            "size": 1318748215,
+            "version": "1.2",
+            "buildtype": "Unofficial",
+            "forum": "",
+            "gapps": "",
+            "firmware": "",
+            "modem": "",
+            "bootloader": "",
+            "recovery": "",
+            "paypal": "",
+            "telegram": "",
+            "dt": "https://github.com/VesperaLabs/android_device_samsung_a21s",
+            "common-dt": "https://github.com/VesperaLabs/android_device_samsung_a21s-common",
+            "kernel": "https://github.com/VesperaLabs/android_kernel_samsung_exynos850",
+            "os_sdk_level": 36,
+            "os_patch_level": "2026-11-01"
+        }
+    ]
 }
