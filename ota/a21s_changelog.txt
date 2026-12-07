@@ -1,7 +1,6 @@
-Vespera OS 1.4 (2026-12-06)
-- 6 native Vespera system apps (Camera, Gallery, Clock, Calendar, Calculator, Notes)
-- Default Gallery role locked to VesperaGallery
-- True power-path Smart Charging bypass (85%)
-- Live Battery card & native System Memory screen
-- QS Active Apps pill & crisp SignalDrawable bars
-- Safe debloat of 10 unused stock packages
+Vespera OS 1.5 (2026-12-07)
+- Smart Sidebar: floating AMOLED dock, frosted edge handle & 6 system actions (Screenshot, Screen Record, Flashlight, Split Screen, Clear RAM, Smart Charging 85%)
+- Dynamic Bar: top-left punch-hole anchor, Vespera app hooks & spring-physics monochrome cards
+- QS Media Player: vertically centered in expanded QS & Monet / Color Blender theme-token styling
+- Updater: theme-aware banner & Vespera OS 1.5 version reporting
+- SystemUI: Airplane Mode SignalDrawable blur/smear fix
