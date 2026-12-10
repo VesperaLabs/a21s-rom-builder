@@ -1,19 +1,19 @@
 {
-    "response": [
-        {
-            "maintainer": "Darshana (VesperaLabs)",
-            "oem": "Samsung",
-            "device": "Galaxy A21s",
-            "filename": "Vespera-OS-1.5-20261207-a21s.zip",
-            "download": "https://github.com/VesperaLabs/a21s-rom-builder/releases/download/v1.5-20261207-r1/Vespera-OS-1.5-20261207-a21s.zip",
-            "timestamp": 1796631594,
-            "md5": "0b57d142c6665f3c855dae1ebe71c9f2",
-            "sha256": "45463a84de111575755b8e828c50ff7f4dc4db4916626af021d2c65efe4853eb",
-            "size": 1408925990,
-            "version": "1.5",
-            "os_patch_level": "2026-11-01",
-            "os_sdk_level": 36,
-            "buildtype": "Monthly"
-        }
-    ]
+  "response": [
+    {
+      "maintainer": "Darshana (VesperaLabs)",
+      "oem": "Samsung",
+      "device": "Galaxy A21s",
+      "filename": "Vespera-OS-1.6-20261208-a21s.zip",
+      "download": "https://github.com/VesperaLabs/a21s-rom-builder/releases/download/v1.6-20261208-r1/Vespera-OS-1.6-20261208-a21s.zip",
+      "timestamp": 1796727473,
+      "md5": "f709ee5649b408b55e5abb574bf6422e",
+      "sha256": "47c40e4793d1b065c68f22d62bb04b7acbb89e4ac9e3a5424dd59d7ebdd22581",
+      "size": 1408827184,
+      "version": "1.6",
+      "os_patch_level": "2026-11-01",
+      "os_sdk_level": 36,
+      "buildtype": "Monthly"
+    }
+  ]
 }
