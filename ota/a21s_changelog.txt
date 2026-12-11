@@ -1,6 +1,8 @@
-Vespera OS 1.5 (2026-12-07)
-- Smart Sidebar: floating AMOLED dock, frosted edge handle & 6 system actions (Screenshot, Screen Record, Flashlight, Split Screen, Clear RAM, Smart Charging 85%)
-- Dynamic Bar: top-left punch-hole anchor, Vespera app hooks & spring-physics monochrome cards
-- QS Media Player: vertically centered in expanded QS & Monet / Color Blender theme-token styling
-- Updater: theme-aware banner & Vespera OS 1.5 version reporting
-- SystemUI: Airplane Mode SignalDrawable blur/smear fix
+Vespera OS 1.6 (2026-12-10)
+- Fixed Vespera Bento SystemUI GridAnchor crash and crDroid Settings Control Center tag crash
+- New Vespera Control Center in Settings (live telemetry, RAM Boost, Exynos 850 Performance Modes, Smart Charging slider, 2x2 Experience Grid)
+- Redesigned Vespera Bento Quick Settings & collapsed QQS with live Monet / Color Blender theming
+- Flagship Volume Panel with Output Switcher chip, +5dB Boost pill, 4 vertical pill sliders, and Ring/Vibrate/Mute bar
+- Vespera Audio: Gemini Live / AI voice chat loudspeaker routing + safe +5dB Speaker Boost with headset auto-bypass
+- Dynamic Bar & 2-Column Smart Sidebar with full Light/Dark + Monet theming
+- Updated all 6 native Vespera system apps (Camera, Gallery, Clock, Calendar, Calculator, Notes)
