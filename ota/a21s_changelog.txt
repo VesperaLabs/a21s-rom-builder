@@ -1,8 +1,6 @@
-Vespera OS 1.6 (2026-12-10)
-- Fixed Vespera Bento SystemUI GridAnchor crash and crDroid Settings Control Center tag crash
-- New Vespera Control Center in Settings (live telemetry, RAM Boost, Exynos 850 Performance Modes, Smart Charging slider, 2x2 Experience Grid)
-- Redesigned Vespera Bento Quick Settings & collapsed QQS with live Monet / Color Blender theming
-- Flagship Volume Panel with Output Switcher chip, +5dB Boost pill, 4 vertical pill sliders, and Ring/Vibrate/Mute bar
-- Vespera Audio: Gemini Live / AI voice chat loudspeaker routing + safe +5dB Speaker Boost with headset auto-bypass
-- Dynamic Bar & 2-Column Smart Sidebar with full Light/Dark + Monet theming
-- Updated all 6 native Vespera system apps (Camera, Gallery, Clock, Calendar, Calculator, Notes)
+Vespera OS 1.6 (2026-12-11)
+- Vespera Control Center with live telemetry, RAM Boost, Exynos 850 modes, and Smart Charging
+- Vespera Bento Quick Settings, centered Monet Media Player, and 2x2 Architectural Power Menu
+- Flagship Volume Panel with +5dB Speaker Boost and Gemini Live loudspeaker routing
+- Dynamic Bar & Smart Sidebar with full Light/Dark + Monet / Color Blender theming
+- Updated Vespera Settings dashboard and 6 native Vespera system apps
