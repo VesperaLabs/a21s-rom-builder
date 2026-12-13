@@ -1,6 +1,5 @@
-Vespera OS 1.6 (2026-12-11)
-- Vespera Control Center with live telemetry, RAM Boost, Exynos 850 modes, and Smart Charging
-- Vespera Bento Quick Settings, centered Monet Media Player, and 2x2 Architectural Power Menu
-- Flagship Volume Panel with +5dB Speaker Boost and Gemini Live loudspeaker routing
-- Dynamic Bar & Smart Sidebar with full Light/Dark + Monet / Color Blender theming
-- Updated Vespera Settings dashboard and 6 native Vespera system apps
+Vespera OS 1.6 (2026-12-13)
+- Live-synced Bento music seekbar using real playback position and duration
+- 3-stage Speaker Boost (Off / +5dB / +10dB) in Volume Panel and AudioService
+- Control Center synced to reflect both +5dB and +10dB boost states
+- Borderless Monet Settings cards (removed 1dp stroke outlines)
