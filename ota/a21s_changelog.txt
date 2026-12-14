@@ -1,5 +1,7 @@
-Vespera OS 1.6 (2026-12-13)
-- Live-synced Bento music seekbar using real playback position and duration
-- 3-stage Speaker Boost (Off / +5dB / +10dB) in Volume Panel and AudioService
-- Control Center synced to reflect both +5dB and +10dB boost states
-- Borderless Monet Settings cards (removed 1dp stroke outlines)
+Vespera OS 1.6 (2026-12-14)
+- Restored stock Android 16 Material You Settings & crDroidSettings UI
+- Restored stock Power Menu (GlobalActions)
+- Removed Vespera Bento Quick Settings layout (back to clean Card / Classic styles)
+- Kept Vespera Control Center, About card, Battery header, Memory/Cache tools & Updater
+- Kept Vespera Audio (Gemini Live loudspeaker routing + Speaker Boost), Dynamic Bar, Volume Panel & Smart Sidebar
+- Kept all Monet QS Media Player theme tokens
